@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Iakuban Coaching Academy//Professiya Kouch//RU
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Тренинг «Профессия коуч» 26.09
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:pk-zoom-20260926@iakuban.com
+DTSTAMP:20260829T200000Z
+DTSTART:20260926T070000Z
+DTEND:20260926T140000Z
+SUMMARY:Живой Zoom-тренинг «Профессия коуч» с 
+ Алексеем Якубаном
+LOCATION:https://iakuban.com/pk8/zoom/
+DESCRIPTION:Вход в тренинг: https://iakuban.com/pk8/zoom/ (ст
+ раница откроет Zoom-комнату). Анонсы и мате
+ риалы: закрытый Telegram-канал программы https:
+ //t.me/+S6JFWMZWoJ9mNTUy
+URL:https://iakuban.com/coaching-from-zero/lesson-3
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Тренинг начнётся через час
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

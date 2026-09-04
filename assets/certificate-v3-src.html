@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Certificate — Introduction to Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1F2568;
+    --blue:#2C3FD4;
+    --ink:#3C3C46;
+    --grey:#8C8C96;
+    --frame:#CAD2F0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1600px;height:1131px}
+  body{
+    font-family:'Montserrat',Arial,sans-serif;
+    background:#FFFFFF;
+    color:var(--ink);
+    position:relative;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* tiled IAKUBAN watermark */
+  .watermark{
+    position:absolute; inset:0; z-index:0;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='250' height='70'><text x='0' y='40' font-family='Montserrat,Arial' font-size='22' font-weight='700' letter-spacing='2' fill='%232C3FD4' fill-opacity='0.045'>IAKUBAN</text></svg>");
+    background-repeat:repeat;
+  }
+  .frame{ position:absolute; inset:26px; border:1.5px solid var(--frame); z-index:1; pointer-events:none; }
+
+  .content{ position:relative; z-index:2; height:100%; padding:74px 96px 58px; display:flex; flex-direction:column; }
+
+  /* top row */
+  .top{ display:flex; justify-content:space-between; align-items:flex-start; }
+  .meta .m{ font-size:16px; color:#52525C; line-height:1.9; }
+  .meta .m .lab{ font-style:italic; font-weight:500; color:#6C6C76; }
+  .meta .m .val{ font-weight:700; color:var(--navy); }
+  .brandlock{ display:flex; flex-direction:column; align-items:center; }
+  .brandlock .tri{ width:82px; height:70px; }
+  .brandlock .b1{ font-family:'Montserrat'; font-weight:700; font-size:18px; letter-spacing:.12em; color:var(--navy); margin-top:4px; }
+  .brandlock .b2{ font-weight:500; font-size:9.5px; letter-spacing:.30em; color:var(--grey); margin-top:2px; }
+
+  .title{ margin-top:30px; font-weight:800; font-size:76px; line-height:1; letter-spacing:-.02em; color:var(--navy); white-space:nowrap; }
+
+  .body{ margin-top:34px; }
+  .presented{ font-size:19px; color:#54545E; }
+  .name{ margin-top:8px; font-weight:700; font-size:56px; line-height:1.05; color:var(--blue); }
+  .after{ margin-top:16px; font-size:19px; color:#54545E; }
+  .program{ margin-top:8px; font-weight:700; font-size:40px; line-height:1.1; color:var(--blue); }
+  .para{ margin-top:16px; font-size:18.5px; line-height:1.7; color:var(--ink); max-width:1020px; }
+  .para b{ font-weight:700; color:var(--navy); }
+
+  /* footer area */
+  .foot{ margin-top:auto; display:flex; justify-content:space-between; align-items:flex-end; }
+  .sign{ display:flex; flex-direction:column; align-items:flex-start; }
+  .sign .who{ font-weight:700; font-size:19px; color:var(--blue); }
+  .sign img{ width:230px; height:auto; margin-top:2px; margin-left:6px; }
+  .seal{ display:none; }
+  .seal svg{ width:150px; height:158px; display:block; }
+
+  .disclaimer{ position:absolute; left:96px; bottom:64px; font-size:12px; font-style:italic; color:#AEAEB6; z-index:2; }
+  .credit{ position:absolute; left:0; right:0; bottom:36px; text-align:center; font-size:13px; letter-spacing:.04em; color:#9A9AA4; z-index:2; }
+</style>
+</head>
+<body>
+  <div class="watermark"></div>
+  <div class="frame"></div>
+
+  <div class="content">
+    <div class="top">
+      <div class="meta">
+        <div class="m"><span class="lab">Дата выдачи:</span> <span class="val">23 июля 2026</span></div>
+        <div class="m"><span class="lab">Сертификат</span> <span class="val">№ 2026-0001</span></div>
+      </div>
+      <div class="brandlock">
+        <svg class="tri" viewBox="25 18 492 405" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M426.947 372.953H114.964L270.955 110.697L426.947 372.953Z" stroke="url(#lg0)" stroke-width="10"/>
+          <path d="M354.512 332.827H186.893L270.701 191.696L354.512 332.827Z" stroke="url(#lg1)" stroke-width="10"/>
+          <path d="M498.105 413.307H43.1885L270.646 30.248L498.105 413.307Z" stroke="url(#lg2)" stroke-width="10"/>
+          <defs>
+            <linearGradient id="lg0" x1="372" y1="351" x2="172" y2="169" gradientUnits="userSpaceOnUse"><stop stop-color="#8FB4FF"/><stop offset="1" stop-color="#B9A0FF"/></linearGradient>
+            <linearGradient id="lg1" x1="321" y1="323" x2="215" y2="221" gradientUnits="userSpaceOnUse"><stop stop-color="#8FB4FF"/><stop offset="1" stop-color="#B9A0FF"/></linearGradient>
+            <linearGradient id="lg2" x1="402" y1="383" x2="128" y2="119" gradientUnits="userSpaceOnUse"><stop stop-color="#8FB4FF"/><stop offset="1" stop-color="#B9A0FF"/></linearGradient>
+          </defs>
+        </svg>
+        <div class="b1">IAKUBAN</div>
+        <div class="b2">COACHING ACADEMY</div>
+      </div>
+    </div>
+
+    <div class="title">СЕРТИФИКАТ О ПРОХОЖДЕНИИ</div>
+
+    <div class="body">
+      <div class="presented">Вручается</div>
+      <div class="name">Имя Фамилия</div>
+      <div class="after">за успешное завершение вводного курса</div>
+      <div class="program">«Введение в коучинг»</div>
+      <div class="para">Курс знакомит с профессией коуча: базовые принципы и инструменты коучингового подхода, разбор демонстрационной сессии и <b>пять ключевых принципов коучинга</b>. Программа опирается на модель ключевых компетенций <b>ICF (ICF Core Competencies)</b>. Общий объём — <b>3 академических часа</b>.</div>
+    </div>
+
+    <div class="foot">
+      <div class="sign">
+        <div class="who">Алексей Якубан, PCC — основатель и директор по обучению</div>
+        <img src="signature.png" alt="Signature">
+      </div>
+      <div class="seal">
+        <svg viewBox="0 0 200 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sgrad" x1="24" y1="24" x2="176" y2="176" gradientUnits="userSpaceOnUse"><stop stop-color="#5C95FF"/><stop offset=".5" stop-color="#3D3DF0"/><stop offset="1" stop-color="#27009A"/></linearGradient>
+            <path id="tArc" d="M100 92 m-72,0 a72,72 0 0,1 144,0" />
+          </defs>
+          <path d="M84 156 L72 205 L92 190 L102 164 Z" fill="url(#sgrad)"/>
+          <path d="M116 156 L128 205 L108 190 L98 164 Z" fill="url(#sgrad)"/>
+          <circle cx="100" cy="92" r="80" fill="#FFFFFF" stroke="url(#sgrad)" stroke-width="5"/>
+          <circle cx="100" cy="92" r="71" fill="none" stroke="url(#sgrad)" stroke-width="1.3" opacity=".5"/>
+          <text font-family="Montserrat,Arial" font-size="9.4" font-weight="700" letter-spacing="1.6" fill="#2C3FD4"><textPath href="#tArc" startOffset="50%" text-anchor="middle">IAKUBAN COACHING ACADEMY</textPath></text>
+          <path d="M28 92 l3 3 l-3 3 l-3 -3 z" fill="#2C3FD4"/>
+          <path d="M172 92 l3 3 l-3 3 l-3 -3 z" fill="#2C3FD4"/>
+          <g transform="translate(100,84) scale(0.12) translate(-271,-215)">
+            <path d="M426.947 372.953H114.964L270.955 110.697L426.947 372.953Z" stroke="url(#sgrad)" stroke-width="13"/>
+            <path d="M354.512 332.827H186.893L270.701 191.696L354.512 332.827Z" stroke="url(#sgrad)" stroke-width="13"/>
+            <path d="M498.105 413.307H43.1885L270.646 30.248L498.105 413.307Z" stroke="url(#sgrad)" stroke-width="13"/>
+          </g>
+          <text x="100" y="130" text-anchor="middle" font-family="Montserrat,Arial" font-size="7.4" font-weight="600" letter-spacing="2" fill="#8C8C96">EST. 2021 · BARCELONA</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer">Вводный курс академии. Программа не является аккредитованной программой ICF.</div>
+  <div class="credit">Iakuban Coaching Academy · Барселона · Испания · iakuban.com</div>
+</body>
+</html>

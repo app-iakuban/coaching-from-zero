@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Сертификат v2 — Iakuban Coaching Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#3D3DF0;
+    --grad:linear-gradient(118deg,#5C95FF,#3D3DF0 45%,#27009A 120%);
+    --gold:#B9873B;
+    --gold2:#E7C063;
+    --ink:#141416;
+    --grey:#6B6B70;
+    --line:#E4E4EC;
+    --headline:'Zalando Sans Expanded',Arial,sans-serif;
+    --body:'Poppins',Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1600px;height:1130px}
+  body{
+    font-family:var(--body);
+    background:linear-gradient(125deg,#20115A,#3D3DF0 55%,#5C95FF 120%);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+    overflow:hidden;
+  }
+  .paper{
+    position:absolute; inset:16px;
+    background:#FCFCFE;
+    border-radius:6px;
+    overflow:hidden;
+  }
+  /* guilloché-ish faint concentric arcs */
+  .guilloche{ position:absolute; border-radius:50%; border:1px solid rgba(61,61,240,.05); }
+  .g1{ width:1400px; height:1400px; top:-560px; left:-360px; }
+  .g2{ width:1150px; height:1150px; top:-440px; left:-240px; }
+  .g3{ width:900px; height:900px; top:-320px; left:-120px; }
+  .g4{ width:1400px; height:1400px; bottom:-620px; right:-380px; border-color:rgba(39,0,154,.05); }
+  .g5{ width:1150px; height:1150px; bottom:-500px; right:-260px; border-color:rgba(39,0,154,.05); }
+  .g6{ width:900px; height:900px; bottom:-380px; right:-140px; border-color:rgba(39,0,154,.05); }
+
+  /* double frame */
+  .frame-outer{ position:absolute; inset:34px; border:2px solid var(--accent); border-radius:4px; z-index:3; }
+  .frame-inner{ position:absolute; inset:44px; border:1px solid rgba(61,61,240,.35); border-radius:2px; z-index:3; }
+  .corner{ position:absolute; width:70px; height:70px; z-index:4; }
+  .corner svg{ width:100%; height:100%; display:block; }
+  .c-tl{ top:34px; left:34px; }
+  .c-tr{ top:34px; right:34px; transform:scaleX(-1); }
+  .c-bl{ bottom:34px; left:34px; transform:scaleY(-1); }
+  .c-br{ bottom:34px; right:34px; transform:scale(-1,-1); }
+
+  .content{
+    position:relative; z-index:5; height:100%;
+    display:flex; flex-direction:column; align-items:center;
+    padding:66px 96px 58px;
+  }
+
+  /* top logo lockup */
+  .lock{ display:flex; align-items:center; gap:16px; }
+  .lock .tri{ width:52px; height:52px; }
+  .lock .wm{ display:flex; flex-direction:column; line-height:1; }
+  .lock .wm .b1{ font-family:var(--headline); font-weight:700; font-size:26px; letter-spacing:.14em; color:var(--ink); }
+  .lock .wm .b2{ font-family:var(--headline); font-weight:500; font-size:11.5px; letter-spacing:.34em; color:var(--grey); margin-top:5px; }
+
+  .cert-word{
+    margin-top:30px;
+    font-family:var(--headline); font-weight:700; font-size:76px; line-height:1; letter-spacing:.06em;
+    background:var(--grad); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .cert-kicker{ margin-top:14px; font-size:15px; letter-spacing:.16em; text-transform:uppercase; color:var(--grey); }
+
+  .name{
+    margin-top:26px;
+    font-family:var(--headline); font-weight:700; font-size:64px; color:var(--ink); letter-spacing:.005em;
+    text-align:center; line-height:1;
+  }
+  .name-rule{ margin:18px auto 0; width:460px; height:2px;
+    background:linear-gradient(90deg,rgba(61,61,240,0),rgba(61,61,240,.55) 20%,rgba(39,0,154,.55) 80%,rgba(39,0,154,0)); }
+
+  .desc{ margin-top:24px; max-width:900px; text-align:center; font-size:19px; line-height:1.55; color:#3B3B42; }
+  .desc .prog{ font-family:var(--headline); font-weight:600; color:var(--accent); }
+
+  /* substance chips */
+  .chips{ margin-top:24px; display:flex; gap:14px; }
+  .chip{ display:flex; align-items:center; gap:9px; padding:11px 20px; border:1px solid rgba(61,61,240,.18);
+    background:rgba(61,61,240,.05); border-radius:30px; font-size:15px; font-weight:500; color:var(--ink); }
+  .chip .n{ font-family:var(--headline); font-weight:700; color:var(--accent); }
+  .chip .tick{ color:var(--accent); font-weight:700; }
+
+  .icf-note{ margin-top:18px; font-size:13.5px; color:var(--grey); letter-spacing:.01em; }
+  .disclaimer{ margin-top:7px; font-size:11px; color:#AAAAB2; letter-spacing:.02em; }
+
+  /* footer */
+  .footer{ margin-top:auto; width:100%; display:flex; justify-content:space-between; align-items:flex-end; }
+
+  .sign{ width:330px; display:flex; flex-direction:column; align-items:flex-start; }
+  .sign img{ width:220px; height:auto; margin-bottom:2px; margin-left:-2px; }
+  .sign .l{ width:250px; height:1px; background:#D8D8DE; margin:6px 0 12px; }
+  .sign .n{ font-family:var(--headline); font-weight:600; font-size:19px; color:var(--ink); }
+  .sign .r{ margin-top:5px; font-size:13.5px; color:var(--grey); }
+
+  /* medallion / seal */
+  .seal{ position:relative; width:210px; display:flex; flex-direction:column; align-items:center; margin-bottom:0; }
+  .seal svg{ width:196px; height:206px; display:block; }
+
+  /* right: number/date + QR */
+  .meta{ width:330px; display:flex; align-items:flex-end; justify-content:flex-end; gap:20px; }
+  .meta .rows{ text-align:right; display:flex; flex-direction:column; gap:12px; }
+  .meta .row .lab{ font-family:var(--headline); font-weight:500; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--grey); }
+  .meta .row .val{ font-family:var(--headline); font-weight:600; font-size:19px; color:var(--ink); }
+  .meta .qr{ width:92px; height:92px; border:1px solid var(--line); border-radius:8px; padding:6px; background:#fff; }
+  .meta .qr img{ width:100%; height:100%; display:block; }
+  .meta .qr-cap{ font-size:9px; letter-spacing:.08em; color:var(--grey); text-align:center; margin-top:4px; text-transform:uppercase; }
+</style>
+</head>
+<body>
+  <div class="paper">
+    <div class="guilloche g1"></div><div class="guilloche g2"></div><div class="guilloche g3"></div>
+    <div class="guilloche g4"></div><div class="guilloche g5"></div><div class="guilloche g6"></div>
+
+    <div class="frame-outer"></div>
+    <div class="frame-inner"></div>
+    <div class="corner c-tl"><svg viewBox="0 0 70 70" fill="none"><path d="M2 40V10a8 8 0 018-8h30" stroke="#3D3DF0" stroke-width="2.4"/><path d="M14 40V18a4 4 0 014-4h22" stroke="#3D3DF0" stroke-width="1.2" opacity=".5"/></svg></div>
+    <div class="corner c-tr"><svg viewBox="0 0 70 70" fill="none"><path d="M2 40V10a8 8 0 018-8h30" stroke="#3D3DF0" stroke-width="2.4"/><path d="M14 40V18a4 4 0 014-4h22" stroke="#3D3DF0" stroke-width="1.2" opacity=".5"/></svg></div>
+    <div class="corner c-bl"><svg viewBox="0 0 70 70" fill="none"><path d="M2 40V10a8 8 0 018-8h30" stroke="#3D3DF0" stroke-width="2.4"/><path d="M14 40V18a4 4 0 014-4h22" stroke="#3D3DF0" stroke-width="1.2" opacity=".5"/></svg></div>
+    <div class="corner c-br"><svg viewBox="0 0 70 70" fill="none"><path d="M2 40V10a8 8 0 018-8h30" stroke="#3D3DF0" stroke-width="2.4"/><path d="M14 40V18a4 4 0 014-4h22" stroke="#3D3DF0" stroke-width="1.2" opacity=".5"/></svg></div>
+
+    <div class="content">
+
+      <div class="lock">
+        <svg class="tri" viewBox="25 18 492 405" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M426.947 372.953H114.964L270.955 110.697L426.947 372.953Z" stroke="url(#lg0)" stroke-width="10"/>
+          <path d="M354.512 332.827H186.893L270.701 191.696L354.512 332.827Z" stroke="url(#lg1)" stroke-width="10"/>
+          <path d="M498.105 413.307H43.1885L270.646 30.248L498.105 413.307Z" stroke="url(#lg2)" stroke-width="10"/>
+          <defs>
+            <linearGradient id="lg0" x1="372" y1="351" x2="172" y2="169" gradientUnits="userSpaceOnUse"><stop stop-color="#D35DFA"/><stop offset="1" stop-color="#3DD5FF"/></linearGradient>
+            <linearGradient id="lg1" x1="321" y1="323" x2="215" y2="221" gradientUnits="userSpaceOnUse"><stop stop-color="#D35DFA"/><stop offset="1" stop-color="#3DD5FF"/></linearGradient>
+            <linearGradient id="lg2" x1="402" y1="383" x2="128" y2="119" gradientUnits="userSpaceOnUse"><stop stop-color="#D35DFA"/><stop offset="1" stop-color="#3DD5FF"/></linearGradient>
+          </defs>
+        </svg>
+        <div class="wm"><div class="b1">IAKUBAN</div><div class="b2">COACHING&nbsp;ACADEMY</div></div>
+      </div>
+
+      <div class="cert-word">СЕРТИФИКАТ</div>
+      <div class="cert-kicker">настоящий сертификат выдан</div>
+
+      <div class="name">Алексей Якубан</div>
+      <div class="name-rule"></div>
+
+      <div class="desc">в подтверждение прохождения вводного курса в профессию коуча<br><span class="prog">«Введение в коучинг»</span></div>
+
+      <div class="chips">
+        <div class="chip"><span class="n">3</span> академических часа</div>
+        <div class="chip"><span class="tick">✓</span> основы коучингового подхода</div>
+        <div class="chip"><span class="tick">✓</span> первая ступень пути коуча</div>
+      </div>
+
+      <div class="icf-note">Программа знакомит с профессией коуча и опирается на модель ключевых компетенций ICF (ICF Core Competencies)</div>
+      <div class="disclaimer">Вводный курс академии. Не является аккредитованной программой ICF.</div>
+
+      <div class="footer">
+        <div class="sign">
+          <img src="signature.png" alt="Подпись">
+          <div class="l"></div>
+          <div class="n">Алексей Якубан, PCC</div>
+          <div class="r">Международная федерация коучинга (ICF) · основатель академии</div>
+        </div>
+
+        <div class="seal">
+          <svg viewBox="0 0 200 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sgrad" x1="24" y1="24" x2="176" y2="176" gradientUnits="userSpaceOnUse"><stop stop-color="#5C95FF"/><stop offset=".5" stop-color="#3D3DF0"/><stop offset="1" stop-color="#27009A"/></linearGradient>
+              <path id="tArc" d="M100 92 m-72,0 a72,72 0 0,1 144,0" />
+            </defs>
+            <!-- ribbon tails -->
+            <path d="M84 156 L72 205 L92 190 L102 164 Z" fill="url(#sgrad)"/>
+            <path d="M116 156 L128 205 L108 190 L98 164 Z" fill="url(#sgrad)"/>
+            <!-- rings -->
+            <circle cx="100" cy="92" r="80" fill="#FCFCFE" stroke="url(#sgrad)" stroke-width="5"/>
+            <circle cx="100" cy="92" r="71" fill="none" stroke="url(#sgrad)" stroke-width="1.3" opacity=".5"/>
+            <!-- top curved text -->
+            <text font-family="Zalando Sans Expanded,Arial" font-size="9.6" font-weight="600" letter-spacing="1.7" fill="#3D3DF0">
+              <textPath href="#tArc" startOffset="50%" text-anchor="middle">IAKUBAN COACHING ACADEMY</textPath>
+            </text>
+            <!-- flanking diamonds -->
+            <path d="M28 92 l3 3 l-3 3 l-3 -3 z" fill="#3D3DF0"/>
+            <path d="M172 92 l3 3 l-3 3 l-3 -3 z" fill="#3D3DF0"/>
+            <!-- center triangle logo -->
+            <g transform="translate(100,84) scale(0.12) translate(-271,-215)">
+              <path d="M426.947 372.953H114.964L270.955 110.697L426.947 372.953Z" stroke="url(#lg0)" stroke-width="13"/>
+              <path d="M354.512 332.827H186.893L270.701 191.696L354.512 332.827Z" stroke="url(#lg1)" stroke-width="13"/>
+              <path d="M498.105 413.307H43.1885L270.646 30.248L498.105 413.307Z" stroke="url(#lg2)" stroke-width="13"/>
+            </g>
+            <!-- established line -->
+            <text x="100" y="130" text-anchor="middle" font-family="Zalando Sans Expanded,Arial" font-size="7.6" font-weight="500" letter-spacing="2.2" fill="#8A8A90">EST. 2021 · BARCELONA</text>
+          </svg>
+        </div>
+
+        <div class="meta">
+          <div class="rows">
+            <div class="row"><div class="lab">№ сертификата</div><div class="val">2026-0001</div></div>
+            <div class="row"><div class="lab">Дата выдачи</div><div class="val">23.07.2026</div></div>
+          </div>
+          <div>
+            <div class="qr"><img src="qr.png" alt="Проверка подлинности"></div>
+            <div class="qr-cap">проверка</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

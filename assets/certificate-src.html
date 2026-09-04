@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Сертификат — Iakuban Coaching Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#3D3DF0;
+    --grad:linear-gradient(118deg,#5C95FF,#3D3DF0 45%,#27009A 120%);
+    --ink:#141416;
+    --grey:#6B6B70;
+    --headline:'Zalando Sans Expanded',Arial,sans-serif;
+    --body:'Poppins',Arial,sans-serif;
+    --script:'Great Vibes',cursive;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1600px;height:1130px}
+  body{
+    font-family:var(--body);
+    background:var(--grad);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* ===== outer gradient border band ===== */
+  .paper{
+    position:absolute;
+    inset:20px;
+    background:#FBFBFC;
+    border-radius:10px;
+    overflow:hidden;
+  }
+
+  /* thin inner double-border line */
+  .inner-border{
+    position:absolute;
+    inset:26px;
+    border:1px solid rgba(20,20,22,.12);
+    border-radius:6px;
+    z-index:3;
+    pointer-events:none;
+  }
+
+  /* corner brackets, accent color */
+  .corner{
+    position:absolute;
+    width:46px; height:46px;
+    z-index:4;
+    pointer-events:none;
+  }
+  .corner::before,.corner::after{
+    content:'';
+    position:absolute;
+    background:var(--accent);
+  }
+  .c-tl{ top:40px; left:40px; }
+  .c-tl::before{ top:0; left:0; width:2.5px; height:46px; }
+  .c-tl::after{ top:0; left:0; width:46px; height:2.5px; }
+  .c-tr{ top:40px; right:40px; }
+  .c-tr::before{ top:0; right:0; width:2.5px; height:46px; }
+  .c-tr::after{ top:0; right:0; width:46px; height:2.5px; }
+  .c-bl{ bottom:40px; left:40px; }
+  .c-bl::before{ bottom:0; left:0; width:2.5px; height:46px; }
+  .c-bl::after{ bottom:0; left:0; width:46px; height:2.5px; }
+  .c-br{ bottom:40px; right:40px; }
+  .c-br::before{ bottom:0; right:0; width:2.5px; height:46px; }
+  .c-br::after{ bottom:0; right:0; width:46px; height:2.5px; }
+
+  /* concentric circle patterns, corners */
+  .rings{
+    position:absolute;
+    border-radius:50%;
+    border:1.6px solid rgba(61,61,240,.22);
+    z-index:1;
+  }
+  .r-tl-1{ width:520px; height:520px; top:-260px; left:-260px; }
+  .r-tl-2{ width:400px; height:400px; top:-200px; left:-200px; }
+  .r-tl-3{ width:300px; height:300px; top:-150px; left:-150px; }
+  .r-br-1{ width:640px; height:640px; bottom:-360px; right:-360px; border-color:rgba(39,0,154,.20); }
+  .r-br-2{ width:480px; height:480px; bottom:-280px; right:-280px; border-color:rgba(39,0,154,.20); }
+  .r-br-3{ width:340px; height:340px; bottom:-200px; right:-200px; border-color:rgba(39,0,154,.20); }
+  .glow-tl{
+    position:absolute; top:-180px; left:-180px; width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle,rgba(92,149,255,.18),rgba(92,149,255,0) 70%);
+    z-index:0;
+  }
+  .glow-br{
+    position:absolute; bottom:-200px; right:-200px; width:460px; height:460px; border-radius:50%;
+    background:radial-gradient(circle,rgba(39,0,154,.16),rgba(39,0,154,0) 70%);
+    z-index:0;
+  }
+
+  /* ===== sample ribbon ===== */
+  .ribbon{
+    position:absolute;
+    top:56px; right:-78px;
+    width:300px;
+    padding:9px 0;
+    background:var(--grad);
+    color:#fff;
+    text-align:center;
+    transform:rotate(45deg);
+    box-shadow:0 6px 16px rgba(20,20,22,.22);
+    font-family:var(--headline);
+    letter-spacing:.3em;
+    font-size:16px;
+    font-weight:700;
+    z-index:6;
+  }
+
+  .content{
+    position:relative;
+    z-index:2;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:54px 118px 46px;
+  }
+
+  .main{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .brand{
+    font-family:var(--headline);
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:.36em;
+    color:var(--ink);
+    text-transform:uppercase;
+  }
+
+  .brand-rule{
+    width:76px;
+    height:3px;
+    background:var(--grad);
+    border-radius:2px;
+    margin:26px 0 42px;
+  }
+
+  .cert-word{
+    font-family:var(--headline);
+    font-weight:700;
+    font-size:128px;
+    letter-spacing:.015em;
+    line-height:1;
+    background:var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-align:center;
+  }
+
+  .cert-sub{
+    margin-top:26px;
+    font-size:20px;
+    color:var(--grey);
+    text-align:center;
+  }
+  .cert-sub .prog{
+    display:block;
+    margin-top:11px;
+    font-family:var(--headline);
+    font-weight:600;
+    font-size:32px;
+    color:var(--ink);
+  }
+  .cert-sub .prog b{
+    color:var(--accent);
+    font-weight:700;
+  }
+
+  .name-block{
+    margin-top:56px;
+    text-align:center;
+  }
+  .name{
+    font-family:var(--headline);
+    font-weight:700;
+    font-size:78px;
+    color:var(--ink);
+    letter-spacing:.005em;
+  }
+  .name-rule{
+    margin:22px auto 0;
+    width:540px;
+    height:2px;
+    background:linear-gradient(90deg,rgba(61,61,240,0) 0%,rgba(61,61,240,.6) 20%,rgba(39,0,154,.6) 80%,rgba(39,0,154,0) 100%);
+  }
+
+  .details{
+    margin-top:38px;
+    display:inline-flex;
+    align-items:center;
+    gap:20px;
+    padding:14px 32px;
+    background:rgba(61,61,240,.055);
+    border:1px solid rgba(61,61,240,.14);
+    border-radius:34px;
+  }
+  .details .item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:17px;
+    color:var(--ink);
+    font-weight:500;
+  }
+  .details .item .tick{
+    color:var(--accent);
+    font-weight:700;
+  }
+  .details .sep{
+    width:1px; height:16px;
+    background:rgba(20,20,22,.16);
+  }
+
+  .footer{
+    margin-top:96px;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+  }
+
+  .sign{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    width:300px;
+  }
+  .sign-script{
+    width:240px;
+    height:auto;
+    display:block;
+    margin-bottom:2px;
+    margin-left:-4px;
+  }
+  .sign-line{
+    width:250px;
+    height:1px;
+    background:#D8D8DE;
+    margin:8px 0 15px;
+  }
+  .sign-name{
+    font-family:var(--headline);
+    font-weight:600;
+    font-size:19px;
+    color:var(--ink);
+  }
+  .sign-role{
+    margin-top:6px;
+    font-size:14px;
+    color:var(--grey);
+  }
+
+  /* seal / emblem */
+  .seal{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    width:154px;
+    height:154px;
+    border-radius:50%;
+    border:1.5px dashed rgba(61,61,240,.30);
+    position:relative;
+    margin-bottom:4px;
+  }
+  .seal-logo{
+    width:96px;
+    height:auto;
+    position:relative;
+    z-index:1;
+  }
+
+  .meta{
+    text-align:right;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    width:300px;
+  }
+  .meta .row{
+    display:flex;
+    justify-content:flex-end;
+    align-items:baseline;
+    gap:10px;
+  }
+  .meta .label{
+    font-family:var(--headline);
+    font-weight:500;
+    font-size:12px;
+    letter-spacing:.14em;
+    color:var(--grey);
+    text-transform:uppercase;
+  }
+  .meta .value{
+    font-family:var(--headline);
+    font-weight:600;
+    font-size:21px;
+    color:var(--ink);
+  }
+</style>
+</head>
+<body>
+
+  <div class="paper">
+
+    <div class="glow-tl"></div>
+    <div class="glow-br"></div>
+    <div class="rings r-tl-1"></div>
+    <div class="rings r-tl-2"></div>
+    <div class="rings r-tl-3"></div>
+    <div class="rings r-br-1"></div>
+    <div class="rings r-br-2"></div>
+    <div class="rings r-br-3"></div>
+
+    <div class="ribbon">ОБРАЗЕЦ</div>
+
+    <div class="inner-border"></div>
+    <div class="corner c-tl"></div>
+    <div class="corner c-tr"></div>
+    <div class="corner c-bl"></div>
+    <div class="corner c-br"></div>
+
+    <div class="content">
+      <div class="main">
+        <div class="brand">IAKUBAN COACHING ACADEMY</div>
+        <div class="brand-rule"></div>
+
+        <div class="cert-word">СЕРТИФИКАТ</div>
+        <div class="cert-sub">
+          о прохождении программы
+          <span class="prog">«<b>Введение в коучинг</b>»</span>
+        </div>
+
+        <div class="name-block">
+          <div class="name">Имя Фамилия</div>
+          <div class="name-rule"></div>
+        </div>
+
+        <div class="details">
+          <div class="item"><span class="tick">✓</span> 3 урока</div>
+          <div class="sep"></div>
+          <div class="item"><span class="tick">✓</span> личная коуч-сессия 1:1</div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="sign">
+          <img class="sign-script" src="signature.png" alt="Подпись Алексея Якубана">
+          <div class="sign-line"></div>
+          <div class="sign-name">Алексей Якубан</div>
+          <div class="sign-role">Коуч PCC ICF, основатель академии</div>
+        </div>
+
+        <div class="seal">
+          <svg class="seal-logo" viewBox="25 18 492 405" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Iakuban Coaching Academy">
+            <path d="M426.947 372.953H114.964L270.955 110.697L426.947 372.953Z" stroke="url(#sg0)" stroke-width="9"/>
+            <path d="M354.512 332.827H186.893L270.701 191.696L354.512 332.827Z" stroke="url(#sg1)" stroke-width="9"/>
+            <path d="M498.105 413.307H43.1885L270.646 30.248L498.105 413.307Z" stroke="url(#sg2)" stroke-width="9"/>
+            <defs>
+              <linearGradient id="sg0" x1="372.975" y1="351.508" x2="172.234" y2="169.545" gradientUnits="userSpaceOnUse"><stop stop-color="#D35DFA"/><stop offset="1" stop-color="#3DD5FF"/></linearGradient>
+              <linearGradient id="sg1" x1="321.643" y1="323.788" x2="215.59" y2="221.489" gradientUnits="userSpaceOnUse"><stop stop-color="#D35DFA"/><stop offset="1" stop-color="#3DD5FF"/></linearGradient>
+              <linearGradient id="sg2" x1="402.232" y1="383.712" x2="128.266" y2="119.464" gradientUnits="userSpaceOnUse"><stop stop-color="#D35DFA"/><stop offset="1" stop-color="#3DD5FF"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="meta">
+          <div class="row"><span class="label">№ сертификата</span><span class="value">2026-0001</span></div>
+          <div class="row"><span class="label">Дата выдачи</span><span class="value">22.07.2026</span></div>
+          <div class="row"><span class="label">Место</span><span class="value">Barcelona, ES</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
