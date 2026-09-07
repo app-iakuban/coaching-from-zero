@@ -604,8 +604,8 @@ gtag('config','AW-17650633966');
               <div class="ih-dd-menu" role="menu">
           <a href="https://iakuban.com/coaching-from-zero/" aria-current="page">Введение в коучинг</a>
           <a href="https://iakuban.com/coaching-as-a-business/">Профессия коуч</a>
-          <a href="https://iakuban.com/icf-level-1/">Магия и наука коучинга<span class="ih-dd-hint">аккредитация ICF, Level 1</span></a>
-          <a href="https://iakuban.com/icf-level-2/">Путь Алхимика<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
+          <a href="https://iakuban.com/icf-level-1/">Обучение коучингу<span class="ih-dd-hint">аккредитация ICF, Level 1</span></a>
+          <a href="https://iakuban.com/icf-level-2/">Обучение коучингу<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
               </div>
             </div>
           </div>
@@ -620,8 +620,8 @@ gtag('config','AW-17650633966');
           <div class="ih-m-sub">
           <a href="https://iakuban.com/coaching-from-zero/" aria-current="page">Введение в коучинг</a>
           <a href="https://iakuban.com/coaching-as-a-business/">Профессия коуч</a>
-          <a href="https://iakuban.com/icf-level-1/">Магия и наука коучинга<span class="ih-dd-hint">аккредитация ICF, Level 1</span></a>
-          <a href="https://iakuban.com/icf-level-2/">Путь Алхимика<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
+          <a href="https://iakuban.com/icf-level-1/">Обучение коучингу<span class="ih-dd-hint">аккредитация ICF, Level 1</span></a>
+          <a href="https://iakuban.com/icf-level-2/">Обучение коучингу<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
           </div>
           <a href="https://iakuban.com/about/">О нас</a>
         <a class="ih-btn-cta" href="#start">Начать бесплатно</a>
@@ -1022,7 +1022,7 @@ gtag('config','AW-17650633966');
           <i class="dot"></i>
           <div class="stage">Ступень 4</div>
           <h3 class="t"><a href="https://iakuban.com/icf-level-2/" style="color:inherit">Level 2 «Путь Алхимика»</a></h3>
-          <div class="d">125 часов, 7 месяцев · путь к PCC ICF</div>
+          <div class="d">126 часов, 7 месяцев · путь к PCC ICF</div>
         </div>
       </div>
     </div>
@@ -1035,8 +1035,7 @@ gtag('config','AW-17650633966');
   <div class="wrap">
     <h2 class="sec-title">Попробуйте профессию коуча на себе</h2>
     <p class="s">3 урока + личная сессия с коучем + сертификат — бесплатно</p>
-    <form class="form" id="lead-form" method="post"
-          action="https://academy.iakuban.com/pl/lite/block-public/process?id=2242219899">
+    <form class="form" id="lead-form" method="post">
       <label class="sr-only" for="lead-name">Имя</label>
       <input type="text" name="name" id="lead-name" placeholder="Имя" autocomplete="name" required>
       <label class="sr-only" for="lead-email">Email</label>
@@ -1107,37 +1106,40 @@ gtag('config','AW-17650633966');
 
 <script>
 (function(){
+  /* ─── Форма → платформа ───
+     С 07.09.2026 заявка уходит не в GetCourse (академия с него уходит), а на
+     публичный эндпоинт платформы; welcome-письмо шлёт Notifuse по событию
+     lead_coaching_from_zero. UTM и gclid пробрасываются как раньше. */
+  var API = 'https://api.iakuban.com/api/v1/leads/landing';
   var form = document.getElementById('lead-form');
   var done = document.getElementById('lead-done');
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var btn = form.querySelector('button');
     btn.disabled = true;
-    var p = new URLSearchParams();
-    p.append('formParams[email]', form.email.value.trim());
-    p.append('formParams[full_name]', form.name.value.trim());
-    p.append('formParams[willCreatePaidDeal]', '0');
-    // UTM-метки из адреса страницы — в GetCourse (атрибуция источника: threads, youtube и т.д.)
-    var utm = new URLSearchParams(location.search);
-    var utmPairs = [];
-    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(k){
-      var v = utm.get(k);
-      if(v){ utmPairs.push(k+'='+encodeURIComponent(v)); p.append(k, v); p.append('formParams['+k+']', v); }
+    var q = new URLSearchParams(location.search);
+    var utm = {};
+    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','yclid'].forEach(function(k){
+      var v = q.get(k); if(v){ utm[k] = v; }
     });
-    // gclid — связка «клик Google Ads → пользователь GetCourse» для offline import (живёт 90 дней).
-    // Из URL, а если его уже нет (переходы внутри сессии) — из cookie _gcl_aw (формат GCL.<ts>.<gclid>)
-    var gclid = utm.get('gclid');
+    // gclid — связка «клик Google Ads → лид» для offline import (живёт 90 дней).
+    // Из URL, а если его уже нет (переходы внутри сессии) — из cookie _gcl_aw (GCL.<ts>.<gclid>)
+    var gclid = q.get('gclid');
     if(!gclid){
       var m = document.cookie.match(/(?:^|;\s*)_gcl_aw=([^;]+)/);
       if(m){ var parts = decodeURIComponent(m[1]).split('.'); if(parts.length>2) gclid = parts.slice(2).join('.'); }
     }
-    if(gclid){ utmPairs.push('gclid='+encodeURIComponent(gclid)); p.append('gclid', gclid); p.append('formParams[gclid]', gclid); }
-    p.append('__gc__internal__form__helper',
-      'https://academy.iakuban.com/coaching-from-zero-form' + (utmPairs.length ? '?'+utmPairs.join('&') : ''));
-    var actionUrl = form.action + (utmPairs.length ? '&'+utmPairs.join('&') : '');
-    fetch(actionUrl, {method:'POST', mode:'no-cors',
-        headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:p.toString()})
-      .then(function(){
+    if(gclid){ utm.gclid = gclid; }
+    fetch(API, {method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          form: 'coaching_from_zero',
+          email: document.getElementById('lead-email').value.trim(),
+          name: document.getElementById('lead-name').value.trim(),
+          utm: utm,
+          page_url: location.href
+        })})
+      .then(function(r){
+        if(!r.ok){ throw new Error('HTTP '+r.status); }
         form.hidden = true; done.hidden = false;
         // конверсии: Google Ads «Регистрация Введение в коучинг (лендинг)», GA4, Яндекс.Метрика
         try{ gtag('event','conversion',{'send_to':'AW-17650633966/NDC8CMzYpdocEO6ZveBB'}); }catch(err){}
