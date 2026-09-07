@@ -110,7 +110,7 @@ gtag('config','AW-17650633966');
     {"@type": "Question", "name": "Что будет после программы?",
      "acceptedAnswer": {"@type": "Answer", "text": "Сертификат академии и ясность, ваш ли это путь. Если захотите продолжить — расскажем про программу «Профессия коуч» с сертификатом CCE ICF."}},
     {"@type": "Question", "name": "Как проходит настоящая коуч-сессия?",
-     "acceptedAnswer": {"@type": "Answer", "text": "В программе вы увидите запись демо-сессии с разбором и попробуете провести свою на живом тренинге. Если хочется разобраться в механике заранее — у нас есть отдельный гайд с этапами, вопросами и примером сессии: как проходит коуч-сессия."}}
+     "acceptedAnswer": {"@type": "Answer", "text": "В программе вы увидите запись демо-сессии с разбором и попробуете провести свою на живом тренинге. Если хочется разобраться в механике заранее — у нас есть отдельный гайд с этапами, вопросами и примером сессии: как проходит коуч-сессия. А как устроена первая встреча с клиентом и чем она заканчивается, разобрано в гайде об установочной встрече."}}
   ]
 }
 </script>
@@ -519,6 +519,7 @@ gtag('config','AW-17650633966');
   font-size:14px;line-height:1.3;color:#28345B;text-decoration:none;white-space:nowrap;
   transition:background .15s}
 .ih-dd-menu a:hover{background:rgba(69,85,211,.05)}
+.ih-dd-hint{display:block;margin-top:2px;font-size:12px;line-height:1.25;color:#8A93AD;font-weight:400}
 .ih-dd-menu a[aria-current="page"]{background:rgba(69,85,211,.07);font-weight:500}
 
 /* ─── кнопки справа ─── */
@@ -552,6 +553,7 @@ gtag('config','AW-17650633966');
 .ih-m-sub.is-open{display:flex}
 .ih-m-sub a{padding:8px 0;font-size:14px;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
 .ih-m-sub a:hover,.ih-m-sub a[aria-current="page"]{color:#fff}
+.ih-m-sub .ih-dd-hint{color:rgba(255,255,255,.42)}
 /* только текстовые пункты: у кнопок .ih-btn-* свои цвета и паддинги */
 .ih-mobile>.ih-m-list>a:not([class*="ih-btn-"]){padding:12px 0;font-size:16px;color:rgba(255,255,255,.7);
   text-decoration:none;transition:color .2s}
@@ -584,6 +586,7 @@ gtag('config','AW-17650633966');
 .ih-light .ih-m-btn:hover,.ih-light .ih-mobile>.ih-m-list>a:not([class*="ih-btn-"]):hover{color:#28345B}
 .ih-light .ih-m-sub a{color:#626C8E}
 .ih-light .ih-m-sub a:hover,.ih-light .ih-m-sub a[aria-current="page"]{color:#28345B}
+.ih-light .ih-m-sub .ih-dd-hint{color:#8A93AD}
 .ih-light a:focus-visible,.ih-light button:focus-visible{outline-color:#3D3DF0}
 @media (prefers-reduced-motion:reduce){.ih-header{transition:none}}
 </style>
@@ -601,8 +604,8 @@ gtag('config','AW-17650633966');
               <div class="ih-dd-menu" role="menu">
           <a href="https://iakuban.com/coaching-from-zero/" aria-current="page">Введение в коучинг</a>
           <a href="https://iakuban.com/coaching-as-a-business/">Профессия коуч</a>
-          <a href="https://iakuban.com/icf-level-1/">Обучение коучингу. Level 1</a>
-          <a href="https://iakuban.com/icf-level-2/">Путь Алхимика. Level 2</a>
+          <a href="https://iakuban.com/icf-level-1/">Магия и наука коучинга<span class="ih-dd-hint">аккредитация ICF, Level 1</span></a>
+          <a href="https://iakuban.com/icf-level-2/">Путь Алхимика<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
               </div>
             </div>
           </div>
@@ -617,8 +620,8 @@ gtag('config','AW-17650633966');
           <div class="ih-m-sub">
           <a href="https://iakuban.com/coaching-from-zero/" aria-current="page">Введение в коучинг</a>
           <a href="https://iakuban.com/coaching-as-a-business/">Профессия коуч</a>
-          <a href="https://iakuban.com/icf-level-1/">Обучение коучингу. Level 1</a>
-          <a href="https://iakuban.com/icf-level-2/">Путь Алхимика. Level 2</a>
+          <a href="https://iakuban.com/icf-level-1/">Магия и наука коучинга<span class="ih-dd-hint">аккредитация ICF, Level 1</span></a>
+          <a href="https://iakuban.com/icf-level-2/">Путь Алхимика<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
           </div>
           <a href="https://iakuban.com/about/">О нас</a>
         <a class="ih-btn-cta" href="#start">Начать бесплатно</a>
@@ -777,7 +780,7 @@ gtag('config','AW-17650633966');
      и тот же виджет работает и здесь, и на страницах платформы. Подключение
      живёт в шапке, потому что она уже разъезжается по всем лендингам одной
      командой и другого общего блока у статики нет. -->
-<script src="https://iakuban.com/chat-widget.js?v=20260905-1" defer></script>
+<script src="https://iakuban.com/chat-widget.js?v=20260907-1" defer></script>
 <!-- IH-HEADER:END -->
 
 <main>
@@ -1067,7 +1070,7 @@ gtag('config','AW-17650633966');
       <details><summary>Что будет после программы?</summary>
         <p>Сертификат академии и ясность, ваш ли это путь. Если захотите продолжить — расскажем про программу «Профессия коуч» с сертификатом CCE ICF.</p></details>
       <details><summary>Как проходит настоящая коуч-сессия?</summary>
-        <p>В программе вы увидите запись демо-сессии с разбором и попробуете провести свою на живом тренинге. Если хочется разобраться в механике заранее — у нас есть отдельный гайд с этапами, вопросами и примером сессии: <a href="https://iakuban.com/coach-session/">как проходит коуч-сессия</a>.</p></details>
+        <p>В программе вы увидите запись демо-сессии с разбором и попробуете провести свою на живом тренинге. Если хочется разобраться в механике заранее — у нас есть отдельный гайд с этапами, вопросами и примером сессии: <a href="https://iakuban.com/coach-session/">как проходит коуч-сессия</a>. А как устроена первая встреча с клиентом и чем она заканчивается, разобрано в гайде <a href="https://iakuban.com/first-session/">об установочной встрече</a>.</p></details>
     </div>
     <div class="ask-tg">
       <span class="q">Остался вопрос?</span>
