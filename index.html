@@ -5,6 +5,23 @@
 <!-- ВАЖНО при деплое по пути /coaching-from-zero: без <base> относительные пути к assets ломаются на URL без завершающего слэша -->
 <base href="/coaching-from-zero/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Атрибуция партнёра: ?ref=<код> закрепляется в cookie/localStorage first-touch,
+     единая схема с платформой (frontend/shared/refCapture.ts, §B4 кабинета партнёра) -->
+<script>
+(function(){
+ function rc(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):null;}
+ function wc(n,v){var h=location.hostname,m=h.match(/iakuban\.(com|org)$/),d=m?'; domain=.iakuban.'+m[1]:'';
+  document.cookie=n+'='+encodeURIComponent(v)+'; max-age=15552000; path=/; samesite=lax'+d;}
+ function rl(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+ function wl(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+ window.iakGetRef=function(){
+  var q=new URLSearchParams(location.search).get('ref');
+  if(q){ if(!rc('iak_ref'))wc('iak_ref',q); if(!rl('iak_ref'))wl('iak_ref',q); }
+  return rc('iak_ref')||rl('iak_ref')||q||null;
+ };
+ window.iakGetRef();
+})();
+</script>
 <!-- Consent Mode v2: по умолчанию всё denied, согласием управляет CookieHub (explicit opt-in) -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -26,12 +43,33 @@ document.addEventListener("DOMContentLoaded", function(event) {
   window.cookiehub.load(cpm);
 });
 </script>
-<!-- Google Analytics (GA4) G-Y2D060K2Z4 + Google Ads AW-17650633966 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2D060K2Z4"></script>
+<!-- Google Analytics (GA4) G-Y2D060K2Z4 + Google Ads AW-17650633966.
+ Внутренний режим (?internal=1, флаг в localStorage) счётчики не поднимает:
+ наши проверки сайта не должны идти ни в GA4, ни в Метрику. Тот же ключ читает
+ Nuxt (nuxt-src/lib/internalMode.ts) и чат (chat-widget.js). -->
 <script>
-gtag('js',new Date());
-gtag('config','G-Y2D060K2Z4');
-gtag('config','AW-17650633966');
+(function(){
+ var internal=false;
+ try{
+  var p=new URLSearchParams(location.search).get('internal');
+  if(p==='1')localStorage.setItem('iakuban_internal','1');
+  if(p==='0'||p==='false')localStorage.removeItem('iakuban_internal');
+  internal=localStorage.getItem('iakuban_internal')==='1';
+ }catch(e){}
+ if(internal){
+  document.addEventListener('DOMContentLoaded',function(){
+   var t=document.querySelectorAll('script[type="text/plain"][data-consent]');
+   for(var i=0;i<t.length;i++)t[i].parentNode.removeChild(t[i]);
+  });
+  return;
+ }
+ var s=document.createElement('script');
+ s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y2D060K2Z4';
+ document.head.appendChild(s);
+ gtag('js',new Date());
+ gtag('config','G-Y2D060K2Z4');
+ gtag('config','AW-17650633966');
+})();
 </script>
 <!-- Yandex.Metrika 109783359 — разблокируется CookieHub'ом только при согласии на analytics;
      вебвизор выключен (отдельного согласия на запись сессий нет) -->
@@ -42,8 +80,8 @@ gtag('config','AW-17650633966');
   (window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
   ym(109783359,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});
 </script>
-<title>Введение в коучинг: бесплатный курс с сертификатом | Академия Алексея Якубана</title>
-<meta name="description" content="Бесплатный онлайн-курс «Введение в коучинг» от академии Алексея Якубана: 3 видеоурока, личная коуч-сессия и сертификат. За неделю поймёте, подходит ли вам профессия коуча. Обучение коучингу с нуля.">
+<title>Введение в коучинг: бесплатный курс с сертификатом</title>
+<meta name="description" content="Бесплатный онлайн-курс «Введение в коучинг»: 3 видеоурока, личная коуч-сессия и сертификат. За неделю поймёте, подходит ли вам профессия коуча.">
 <meta name="keywords" content="введение в коучинг, бесплатный курс коучинга, обучение коучингу, коучинг с нуля, профессия коуч, курс коучинга онлайн, что такое коучинг">
 <link rel="canonical" href="https://iakuban.com/coaching-from-zero/">
 <meta property="og:site_name" content="Iakuban Coaching Academy">
@@ -605,7 +643,7 @@ gtag('config','AW-17650633966');
           <a href="https://iakuban.com/coaching-from-zero/" aria-current="page">Введение в коучинг</a>
           <a href="https://iakuban.com/coaching-as-a-business/">Профессия коуч</a>
           <a href="https://iakuban.com/icf-level-1/">Обучение коучингу<span class="ih-dd-hint">аккредитация ICF, Level 1</span></a>
-          <a href="https://iakuban.com/icf-level-2/">Обучение коучингу<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
+          <a href="https://iakuban.com/icf-level-2/">Продвинутая программа<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
               </div>
             </div>
           </div>
@@ -621,7 +659,7 @@ gtag('config','AW-17650633966');
           <a href="https://iakuban.com/coaching-from-zero/" aria-current="page">Введение в коучинг</a>
           <a href="https://iakuban.com/coaching-as-a-business/">Профессия коуч</a>
           <a href="https://iakuban.com/icf-level-1/">Обучение коучингу<span class="ih-dd-hint">аккредитация ICF, Level 1</span></a>
-          <a href="https://iakuban.com/icf-level-2/">Обучение коучингу<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
+          <a href="https://iakuban.com/icf-level-2/">Продвинутая программа<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
           </div>
           <a href="https://iakuban.com/about/">О нас</a>
         <a class="ih-btn-cta" href="#start">Начать бесплатно</a>
@@ -737,7 +775,7 @@ gtag('config','AW-17650633966');
   function set(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} }
 
   // источник запоминаем на первой странице визита: дальше по сайту query теряется
-  if(/[?&](utm_|gclid|yclid|gad_|fbclid)/.test(location.search) && !get('ihLeadSrc')){
+  if(/[?&](utm_|gclid|yclid|gad_|fbclid|ref=)/.test(location.search) && !get('ihLeadSrc')){
     set('ihLeadSrc', location.search.slice(1));
   }
 
@@ -780,7 +818,7 @@ gtag('config','AW-17650633966');
      и тот же виджет работает и здесь, и на страницах платформы. Подключение
      живёт в шапке, потому что она уже разъезжается по всем лендингам одной
      командой и другого общего блока у статики нет. -->
-<script src="https://iakuban.com/chat-widget.js?v=20260907-1" defer></script>
+<script src="https://iakuban.com/chat-widget.js?v=20260908-1" defer></script>
 <!-- IH-HEADER:END -->
 
 <main>
@@ -807,7 +845,7 @@ gtag('config','AW-17650633966');
           <img src="assets/tamilla.jpg" alt="" width="48" height="48">
           <img src="assets/psynorkinv.jpg" alt="" width="48" height="48">
         </div>
-        <span><b>1000+ выпускников</b> программ академии</span>
+        <span><b>63 видеоистории выпускников</b> академии</span>
       </div>
     </div>
     <div class="photo-wrap">
@@ -981,7 +1019,7 @@ gtag('config','AW-17650633966');
          стандартам — и тому, как превращать его в профессию с клиентами и доходом.</p>
       <div class="stats">
         <div class="stat"><div class="v">2 500</div><div class="l">часов личной коуч-практики</div></div>
-        <div class="stat"><div class="v">1 000+</div><div class="l">выпускников программы «Профессия коуч»</div></div>
+        <div class="stat"><div class="v">63</div><div class="l">видеоистории выпускников на странице отзывов</div></div>
         <div class="stat"><div class="v">3</div><div class="l">программы аккредитованы ICF</div></div>
       </div>
     </div>
@@ -1087,7 +1125,7 @@ gtag('config','AW-17650633966');
   <div class="wrap footer-in">
     <div class="f-col">
       <a class="logo" href="https://iakuban.com/" aria-label="На главную iakuban.com"><img src="assets/iakuban-logo.svg" alt="IAKUBAN" width="182" height="25" loading="lazy"></a>
-      <span>IAKUBAN COACHING ACADEMY, S.L.<br>AVDA PAU CASALS 4A, 08513 PRATS DE LLUÇANÈS<br>NIF B22895676</span>
+      <span>Iakuban Coaching Academy S.L.<br>CIF B22895676<br>EU VAT ESB22895676</span>
     </div>
     <div class="f-col">
       <a href="https://iakuban.com/legal/privacy-policy">Политика конфиденциальности</a>
@@ -1130,6 +1168,9 @@ gtag('config','AW-17650633966');
       if(m){ var parts = decodeURIComponent(m[1]).split('.'); if(parts.length>2) gclid = parts.slice(2).join('.'); }
     }
     if(gclid){ utm.gclid = gclid; }
+    // партнёрская атрибуция: ref из query/cookie/localStorage, см. iakGetRef() в <head>
+    var ref = window.iakGetRef && window.iakGetRef();
+    if(ref){ utm.ref = ref; }
     fetch(API, {method:'POST', headers:{'Content-Type':'application/json'},
         body: JSON.stringify({
           form: 'coaching_from_zero',
