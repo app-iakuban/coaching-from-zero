@@ -644,6 +644,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
           <a href="https://iakuban.com/coaching-as-a-business/">Профессия коуч</a>
           <a href="https://iakuban.com/icf-level-1/">Обучение коучингу<span class="ih-dd-hint">аккредитация ICF, Level 1</span></a>
           <a href="https://iakuban.com/icf-level-2/">Продвинутая программа<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
+          <a href="https://iakuban.com/mentor-coaching-essentials/">Основы менторинга<span class="ih-dd-hint">аккредитация ICF, CCE</span></a>
               </div>
             </div>
           </div>
@@ -660,6 +661,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
           <a href="https://iakuban.com/coaching-as-a-business/">Профессия коуч</a>
           <a href="https://iakuban.com/icf-level-1/">Обучение коучингу<span class="ih-dd-hint">аккредитация ICF, Level 1</span></a>
           <a href="https://iakuban.com/icf-level-2/">Продвинутая программа<span class="ih-dd-hint">аккредитация ICF, Level 2</span></a>
+          <a href="https://iakuban.com/mentor-coaching-essentials/">Основы менторинга<span class="ih-dd-hint">аккредитация ICF, CCE</span></a>
           </div>
           <a href="https://iakuban.com/about/">О нас</a>
         <a class="ih-btn-cta" href="#start">Начать бесплатно</a>
@@ -775,7 +777,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
   function set(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} }
 
   // источник запоминаем на первой странице визита: дальше по сайту query теряется
-  if(/[?&](utm_|gclid|yclid|gad_|fbclid|ref=)/.test(location.search) && !get('ihLeadSrc')){
+  if(/[?&](utm_|gclid|yclid|gad_|fbclid)/.test(location.search) && !get('ihLeadSrc')){
     set('ihLeadSrc', location.search.slice(1));
   }
 
