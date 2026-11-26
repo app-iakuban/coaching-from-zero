@@ -19,11 +19,33 @@ gtag('set','url_passthrough',true);
 gtag('set','ads_data_redaction',true);
 </script>
 <!-- CookieHub CMP (домен iakuban.com, код 57650153) — до всех остальных скриптов -->
-<script src="https://cdn.cookiehub.eu/c2/57650153.js"></script>
+<!-- С 10.10.2026 CookieHub грузится через наш домен: /cookiehub/ проксирует nginx landings к cdn.cookiehub.eu.
+ CDN CookieHub на Bunny, россиянам он иногда отдаёт узел Datacamp, который ТСПУ рвёт после 16 КБ:
+ баннера нет, GA4 и Метрика не стартуют. Не загрузился с нашего домена — запасной путь на CDN.
+ load() только через iakCookiehubStart: без CookieHub страница не падает (SEO/operations/2026-10-10_cookiehub_ru_delivery.md). -->
+<script src="/cookiehub/c2/57650153.js"></script>
+<script>
+(function(){
+ var CDN='https://cdn.cookiehub.eu',own=!!window.cookiehub,opts=null,done=false;
+ function fix(){
+  var h=window.__cookiehub,p=location.origin+'/cookiehub',k=['css','assets','dist','cdn'];
+  if(!own||!h)return;
+  for(var i=0;i<k.length;i++){if(typeof h[k[i]]==='string'&&h[k[i]].indexOf(CDN)===0)h[k[i]]=p+h[k[i]].slice(CDN.length);}
+ }
+ function go(){
+  var c=window.cookiehub;
+  if(done||!opts||!c||typeof c.load!=='function')return;
+  done=true;fix();
+  try{c.load(opts);}catch(e){}
+ }
+ window.iakCookiehubStart=function(o){opts=o||{};go();};
+ if(!own){var s=document.createElement('script');s.src=CDN+'/c2/57650153.js';s.onload=go;document.head.appendChild(s);}
+})();
+</script>
 <script type="text/javascript">
 document.addEventListener("DOMContentLoaded", function(event) {
   var cpm = {};
-  window.cookiehub.load(cpm);
+  window.iakCookiehubStart(cpm);
 });
 </script>
 <!-- Google Analytics (GA4) G-Y2D060K2Z4 -->
@@ -70,9 +92,9 @@ document.addEventListener("DOMContentLoaded", function(event) {
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://iakuban.com/coaching-from-zero/lesson-3/">
-<meta property="og:image" content="https://iakuban.com/coaching-from-zero/assets/lesson3.jpg?v=2">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="720">
+<meta property="og:image" content="https://iakuban.com/og/site/lesson-3.jpg?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="icon" type="image/png" href="/coaching-from-zero/assets/favicon.png">
 <link rel="apple-touch-icon" href="/coaching-from-zero/assets/favicon.png">
 <style>
@@ -294,22 +316,14 @@ document.addEventListener("DOMContentLoaded", function(event) {
     </section>
 
     <div class="next">
-      <span class="nc-k">Финал программы</span>
-      <span class="nc-t">Закрытый канал программы и живой тренинг с Алексеем</span>
+      <span class="nc-k">Что дальше</span>
+      <span class="nc-t">Сессия с коучем академии</span>
       <p class="nc-proof">Программу уже прошли 130+ учеников.</p>
-      <div class="nc-event">
-        <span class="nc-ev-title">Живой Zoom-тренинг с Алексеем</span>
-        <span class="nc-ev-date">Суббота, 26 сентября · 10:00–17:00 по Москве</span>
-        <div class="nc-ev-cal">
-          <a class="cal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D0%96%D0%B8%D0%B2%D0%BE%D0%B9%20Zoom-%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%20%C2%AB%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D1%8F%20%D0%BA%D0%BE%D1%83%D1%87%C2%BB%20%D1%81%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B5%D0%BC%20%D0%AF%D0%BA%D1%83%D0%B1%D0%B0%D0%BD%D0%BE%D0%BC&dates=20260926T070000Z/20260926T140000Z&details=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%B8%D0%B4%D1%91%D1%82%20%D0%B2%20%D0%B7%D0%B0%D0%BA%D1%80%D1%8B%D1%82%D0%BE%D0%BC%20Telegram-%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B%3A%20https%3A%2F%2Ft.me%2F%2BS6JFWMZWoJ9mNTUy&location=https%3A%2F%2Fiakuban.com%2Fpk8%2Fzoom%2F" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Google Календарь</a>
-          <a class="cal-btn" href="/coaching-from-zero/assets/zoom-trening-2026-09-26.ics"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Apple Календарь</a>
-        </div>
-      </div>
       <div class="nc-btns">
-        <a class="btn" href="https://t.me/+S6JFWMZWoJ9mNTUy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.9 3.4 1.9 11.1c-1.1.4-1.1 1.6 0 2l4.9 1.6 1.9 5.9c.3.9 1.4 1.1 2 .4l2.8-2.7 5.1 3.7c.8.6 2 .2 2.2-.8l3-16.2c.2-1.1-.9-2-1.9-1.6ZM8.5 13.9l9.5-6.4c.3-.2.6.2.4.4l-7.8 7.4-.3 3.3z" fill="currentColor"/></svg> Вступить в закрытый канал</a>
+        <a class="btn" href="https://iakuban.com/coaching-session?src=SITE-INTRO-L3">Записаться на сессию с коучем</a>
       </div>
-      <p class="nc-what">Внутри канала: анонсы и задания программы, кружки от Алексея, запись на индивидуальную коуч-сессию по профориентации и сертификат после тренинга.</p>
-      <p class="nc-note">Чтобы получать напоминания о тренинге, нажмите в боте «Урок посмотрен» после этого урока.</p>
+      <p class="nc-what">Сессия бесплатная: 60 минут в Zoom, вы работаете со своим запросом. Время выберете сами на странице записи. Программа «Коучинг для жизни и бизнеса» пройдёт 5 декабря, с 11:00 до 16:00 по Москве, в Zoom; участие стоит 10&nbsp;000&nbsp;₽ (100&nbsp;€ или 100&nbsp;$). <a href="https://iakuban.com/coaching-for-life-and-business/?src=SITE-INTRO-L3" style="color:#A9B8FF;text-decoration:underline;text-underline-offset:3px">Подробнее о программе</a></p>
+
     </div>
   </div>
 </main>
@@ -340,11 +354,12 @@ document.querySelector('[data-copy]').addEventListener('click', function(){
   <div class="footer-in">
     <div class="f-col">
       <a class="f-logo" href="https://iakuban.com/" aria-label="На главную iakuban.com"><img src="/coaching-from-zero/assets/iakuban-logo.svg" alt="IAKUBAN" width="182" height="25" loading="lazy"></a>
-      <span>Iakuban Coaching Academy S.L.<br>CIF B22895676<br>EU VAT ESB22895676</span>
+      <span>IAKUBAN COACHING ACADEMY, S.L.<br>AVDA PAU CASALS 4A, 08513 PRATS DE LLUÇANÈS<br>NIF B22895676</span>
     </div>
     <div class="f-col">
       <a href="https://iakuban.com/legal/privacy-policy">Политика конфиденциальности</a>
-      <a href="https://iakuban.com/legal/offer-agreement">Договор оферты</a>
+      <a href="https://iakuban.com/legal/education-offer">Оферта на обучение</a>
+      <a href="https://iakuban.com/legal/offer-agreement">Договор оферты на предоставление услуг платформы</a>
       <a href="https://iakuban.com/legal/terms-of-use">Условия использования</a>
     </div>
     <div class="f-col">
